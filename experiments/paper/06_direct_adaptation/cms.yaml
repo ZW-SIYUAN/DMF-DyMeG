@@ -1,0 +1,71 @@
+name: paper-cms-direct-adaptation
+extends: ../02_generation_benchmark/cms.yaml
+method_pool: [great_pooled, great, paft, grade, great_sep, tabddpm_env, radialgan, dymeg]
+case_subset:
+  - pos_sc1_er_coefficient_roots_s11
+  - pos_sc1_er_nonlinear_nonroots_s22
+  - pos_sc1_er_noise_roots_s11
+  - pos_sc1_er_mixed_roots_s33
+  - pos_sc1_motif_coefficient_nonroots_s22
+  - pos_sc1_motif_coefficient_nonroots_s33
+  - pos_sc1_motif_nonlinear_roots_s11
+  - pos_sc1_motif_noise_nonroots_s33
+  - pos_sc1_scalefree_nonlinear_roots_s11
+  - pos_sc1_scalefree_noise_nonroots_s22
+  - pos_sc1_scalefree_mixed_roots_s22
+  - pos_sc1_scalefree_mixed_nonroots_s33
+  - pos_sc2_er_coefficient_roots_s22
+  - pos_sc2_er_nonlinear_nonroots_s22
+  - pos_sc2_er_noise_nonroots_s33
+  - pos_sc2_er_mixed_nonroots_s11
+  - pos_sc2_motif_nonlinear_roots_s33
+  - pos_sc2_motif_noise_roots_s22
+  - pos_sc2_motif_mixed_roots_s11
+  - pos_sc2_motif_mixed_nonroots_s22
+  - pos_sc2_scalefree_coefficient_roots_s11
+  - pos_sc2_scalefree_coefficient_nonroots_s33
+  - pos_sc2_scalefree_nonlinear_nonroots_s33
+  - pos_sc2_scalefree_noise_roots_s11
+  - noshift_er_s22
+  - noshift_er_s33
+  - noshift_motif_s11
+  - noshift_motif_s22
+  - noshift_scalefree_s11
+  - noshift_scalefree_s33
+methods:
+  great_pooled:
+    extends_method: great
+    adapter: official_great
+    runtime: great
+    seed_policy: appendix
+    conditioning: pooled
+    config: &great_lora
+      clip_mode: train_minmax
+      peft: {target_modules: [c_attn, c_proj, c_fc]}
+  great_sep:
+    extends_method: great
+    adapter: official_great
+    runtime: great
+    seed_policy: appendix
+    conditioning: per_env_separate
+    config: *great_lora
+  tabddpm_env:
+    adapter: tabddpm_env
+    seed_policy: appendix
+    revision: b476257dd460b778ba09eb97f7a51d6490fa17f8
+    config:
+      clip_mode: train_minmax
+      batch_size: 4000
+      diffusion_timesteps: 100
+      hidden_layers: [256, 256]
+      learning_rate: 0.001
+      training_steps: 500
+      weight_decay: 0.0001
+  radialgan:
+    adapter: radialgan
+    seed_policy: appendix
+    revision: 23f322fe381326ed01c41b13d469a06e38cce545
+    config: {clip_mode: train_minmax, batch_size: 500, hidden_units: 150, learning_rate: 0.0002, n_iter: 500}
+evaluation:
+  shape_trend: true
+  privacy: true

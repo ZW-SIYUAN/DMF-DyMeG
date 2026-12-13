@@ -1,0 +1,41 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install ".[llm]" -c constraints/paper-core.txt -c constraints/dymeg.txt
+      - name: Check DyMeG without external baseline packages
+        run: |
+          dmf-dymeg run experiments/paper/02_generation_benchmark/cms.yaml --method dymeg --dry-run | python -c "import sys,json,importlib.util; p=json.load(sys.stdin); assert importlib.util.find_spec('datasets') is None and p['ready'] and p['methods']=={'dymeg': None} and p['units']==153, p"
+      - run: python -m pip install -r constraints/checks.txt -c constraints/paper-core.txt
+      - run: ruff check src tests scripts examples
+      - run: python -m mypy
+      - run: python -m pytest -q
+      - run: python scripts/validate_release.py
+      - run: python -m build --wheel
+      - name: Check and install the wheel outside the checkout
+        run: |
+          python -c "import pathlib,subprocess,sys; w,=pathlib.Path('dist').glob('*.whl'); subprocess.check_call([sys.executable,'scripts/validate_release.py','--wheel',w]); subprocess.check_call([sys.executable,'-m','pip','install','--force-reinstall','--no-deps',w])"
+          python -c "import os,subprocess; subprocess.check_call(['dmf-dymeg','demo'], cwd=os.environ['RUNNER_TEMP'])"

@@ -1,0 +1,6 @@
+name: paper-rme-with-holdout
+extends: rme.yaml
+method_pool: [holdout, great, paft, grade, dymeg]
+methods:
+  holdout:
+    paper_reference: true

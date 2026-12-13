@@ -1,0 +1,32 @@
+# Copy to runtimes.local.yaml and edit paths for your installation.
+# Paths are relative to the runtime file. A command on PATH is also accepted.
+# On Windows an interpreter usually ends in Scripts/python.exe.
+great:
+  python: .venv/great/bin/python
+  checkout: ../be_great
+paft:
+  python: .venv/paft/bin/python
+  checkout: ../Permutation-aided-Fine-tuning
+  fd_checkout: ../GraDe
+grade:
+  python: .venv/grade/bin/python
+  checkout: ../GraDe
+tabsyn:
+  python: .venv/tabsyn/bin/python
+  checkout: ../tabsyn
+tabdiff:
+  python: .venv/tabdiff/bin/python
+  checkout: ../TabDiff
+tabddpm_env:
+  python: .venv/tabddpm/bin/python
+  checkout: ../tab-ddpm
+radialgan:
+  python: .venv/radialgan/bin/python
+  checkout: ../synthcity
+great_native:
+  python: .venv/great/bin/python
+  checkout: ../be_great
+
+# A custom protocol can also select an independently authored command adapter.
+# custom:
+#   command: [path/to/python, path/to/adapter.py]

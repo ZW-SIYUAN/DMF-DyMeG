@@ -1,0 +1,14 @@
+name: paper-runtime-context-locality
+extends: comparison.yaml
+method_pool: [dymeg, full_prefix]
+methods:
+  full_prefix:
+    adapter: dymeg
+    extends_method: dymeg
+    config: {context_scope: full_prefix}
+timing:
+  require_matching_route_plan: true
+  method_order_by_seed:
+    '11': [dymeg, full_prefix]
+    '22': [full_prefix, dymeg]
+    '33': [dymeg, full_prefix]

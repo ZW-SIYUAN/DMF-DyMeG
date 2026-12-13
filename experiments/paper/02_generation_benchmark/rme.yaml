@@ -1,0 +1,70 @@
+name: paper-rme-generation
+format: paper
+extends: cms.yaml
+dataset: rme
+case_defaults: null
+method_pool: [dymeg, great, paft, grade]
+execution_seeds: [11, 22, 33]
+cases:
+  - case_id: Electricity-timeblock
+    dataset_name: Electricity-timeblock
+  - case_id: BankMarketing-season
+    dataset_name: BankMarketing-season
+  - case_id: BikeSharing-season
+    dataset_name: BikeSharing-season
+  - case_id: SpeedDating-waveblock
+    dataset_name: SpeedDating-waveblock
+    method_overrides:
+      dymeg:
+        config:
+          llm: {max_length: 144}
+          generation: {batch_size: 8, max_prompt_length: 128, max_new_tokens: 6}
+      great: &speed_llm
+        seed_offset: 1009
+        config:
+          generation: {batch_size: 1, max_prompt_length: 128, max_new_tokens: 6}
+          train_args: {gradient_checkpointing: false, max_grad_norm: 1.0}
+      paft: *speed_llm
+      grade: *speed_llm
+      tabddpm:
+        config: {train_steps: 24}
+      tabsyn:
+        config: {vae_epoch_cap: 32, diffusion_epoch_cap: 32}
+      tabdiff:
+        config: {train_steps: 6}
+  - case_id: Covertype-wilderness
+    dataset_name: Covertype-wilderness
+    method_overrides:
+      dymeg:
+        config:
+          generation: {batch_size: 12, max_prompt_length: 140}
+      great: &cover_llm
+        seed_offset: 1009
+        config:
+          generation: {batch_size: 2, max_prompt_length: 144, max_new_tokens: 8}
+          train_args: {gradient_checkpointing: false, max_grad_norm: 1.0}
+      paft: *cover_llm
+      grade: *cover_llm
+      tabsyn:
+        config: {vae_epoch_cap: 48, diffusion_epoch_cap: 48}
+methods:
+  dymeg:
+    seed: null
+    seed_offset: 1009
+    config:
+      llm: {batch_size: 1, gradient_accumulation_steps: 4, max_length: 160}
+      generation: {batch_size: 16, max_prompt_length: 150, max_new_tokens: 8}
+  great:
+    seed_policy: null
+    seed_offset: 2018
+  paft:
+    seed_policy: null
+    seed_offset: 3027
+    config: {fd_timeout: 120}
+  grade:
+    seed_policy: null
+    seed_offset: 4036
+    config: {fd_timeout: 120}
+evaluation:
+  signature_order: [dymeg, copula, great, paft, grade]
+  practical: {b_perm: 99, q_fdr: 0.10, rf_estimators: 24, rf_max_depth: 7, rf_min_leaf: 8}

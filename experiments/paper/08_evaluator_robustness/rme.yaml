@@ -1,0 +1,8 @@
+name: paper-rme-evaluator-robustness
+extends: settings.yaml
+audit:
+  sources:
+    rme:
+      protocol: ../02_generation_benchmark/rme.yaml
+  pools:
+    five_datasets_three_seeds: [great, paft, grade, dymeg]

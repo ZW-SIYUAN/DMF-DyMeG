@@ -1,0 +1,44 @@
+name: local-comparison
+dataset: controlled_scm
+seed: 11
+case_defaults:
+  graph_family: motif
+  mechanism_family: nonlinear
+  n_vars: 3
+  n_envs: 2
+  shift_count: 1
+  shift_type: coefficient
+  shift_target_kind: non_roots
+  samples_per_env: 40
+  generation_samples_per_env: 8
+cases:
+- case_id: small-motif
+  seed: 11
+methods:
+  great_native:
+    adapter: external
+    runtime: great_native
+    conditioning: E_as_column
+    config:
+      llm: openai-community/gpt2-medium
+      epochs: 1
+      batch_size: 2
+      max_steps: 1
+      disable_tqdm: true
+      save_strategy: 'no'
+      sample:
+        device: cpu
+        k: 4
+        max_length: 100
+        guided_sampling: true
+evaluation:
+  practical:
+    b_perm: 9
+    k_fold: 2
+    rf_estimators: 6
+    seed: 11
+  runtime:
+    default_estimators: 6
+    residual_estimators: 6
+    utility_estimators: 6
+    n_jobs: 1

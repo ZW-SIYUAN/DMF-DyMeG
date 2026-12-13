@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper under preferred-citation when using DMF or DyMeG."
+title: "DMF-DyMeG"
+version: "1.0.0"
+repository-code: "https://github.com/ZW-SIYUAN/DMF-DyMeG"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhili
+  - family-names: Zhao
+    given-names: Chen
+  - family-names: He
+    given-names: Yi
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Dynamic Mechanism Fidelity for Nonstationary Tabular Data: Evaluation and Mechanism-Guided Generation"
+  authors:
+    - family-names: Wang
+      given-names: Zhili
+    - family-names: Zhao
+      given-names: Chen
+    - family-names: He
+      given-names: Yi
+  conference:
+    name: "AAAI Conference on Artificial Intelligence"
+  year: 2027

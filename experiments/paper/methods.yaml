@@ -1,0 +1,68 @@
+# Shared paper method profiles. Runtime paths are supplied separately.
+methods:
+  great:
+    adapter: official_great
+    runtime: great
+    conditioning: E_as_column
+    revision: 468329e6ef34a5908ad639cf4df1ff654a27799e
+    config: &great
+      batch_size: 1
+      generation:
+        batch_size: 8
+        max_prompt_length: 192
+        max_new_tokens: 10
+        temperature: 0.85
+        top_p: 0.95
+        fallback_mode: pooled
+        device: cuda
+  paft:
+    adapter: official_paft
+    runtime: paft
+    conditioning: E_as_column
+    revision: a7fdd037a97b143022f168f1efda27181b005833
+    config:
+      <<: *great
+      fd_timeout: 120
+      fd_on_failure: empty
+  grade:
+    adapter: official_grade
+    runtime: grade
+    conditioning: E_as_column
+    revision: 688bf4e1d0962cd5fb1184ad67c111619b6812dd
+    config:
+      <<: *great
+      fd_timeout: 120
+      fd_on_failure: empty
+  tabddpm:
+    adapter: tabddpm
+    runtime: tabsyn
+    revision: cb5ac0f74ec36ee88e7a974a393dfbef50d42da7
+    timeout: 1800
+    config:
+      train_steps: 32
+      diffusion_timesteps: 8
+      sample_steps: 8
+      hidden_layers: [128, 128]
+  tabsyn:
+    adapter: tabsyn
+    revision: cb5ac0f74ec36ee88e7a974a393dfbef50d42da7
+    timeout: 2400
+    config:
+      vae_epoch_cap: 64
+      diffusion_epoch_cap: 64
+      # The executed upstream sampler used its default of 50 steps.
+      sample_steps: 50
+  tabdiff:
+    adapter: tabdiff
+    revision: 5ecdb3356261aea72716cc9a779f31d7ad083bf4
+    timeout: 1800
+    config:
+      train_steps: 8
+      diffusion_timesteps: 8
+      disable_density_plots: true
+  holdout:
+    adapter: holdout
+  train:
+    adapter: train
+  train_resample:
+    adapter: train_resample

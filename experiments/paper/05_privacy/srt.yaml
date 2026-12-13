@@ -1,0 +1,7 @@
+name: paper-srt-copying
+extends: ../02_generation_benchmark/srt.yaml
+method_pool: [dymeg, great, paft, grade, holdout, train]
+methods:
+  holdout:
+    paper_reference: true
+evaluation: {privacy: true}

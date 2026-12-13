@@ -1,0 +1,9 @@
+name: paper-metric-validity-generators
+extends: ../02_generation_benchmark/cms.yaml
+method_pool: [great, paft, grade, tabddpm, tabsyn, tabdiff]
+evaluation:
+  pooled_utility: true
+  shape_trend: true
+  signature_order: [great, grade, paft, tabddpm, tabdiff, tabsyn]
+  missing_policy: legacy_zero_fill
+  positive_only: [O-BS, P-BS, O-PC, P-PC]

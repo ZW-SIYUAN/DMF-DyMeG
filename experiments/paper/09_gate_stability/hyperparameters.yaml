@@ -1,0 +1,16 @@
+name: paper-gate-hyperparameters
+format: paper
+audit:
+  kind: gate_sensitivity
+  sources:
+    cms:
+      protocol: ../02_generation_benchmark/cms.yaml
+      methods: [dymeg]
+  # Perturb exactly one setting around the source recipe.
+  grid:
+    context_k: [0, 1, 2, 5]
+    threshold_multiplier: [1.0, 1.5]
+    bandwidth_scale: [0.5, 2.0]
+    null_splits: [10, 50]
+  bootstrap_repeats: 10000
+  bootstrap_seed: 1002301

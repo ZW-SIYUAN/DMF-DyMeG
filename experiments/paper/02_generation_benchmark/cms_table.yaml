@@ -1,0 +1,13 @@
+name: paper-cms-with-holdout
+extends: cms.yaml
+method_pool: [holdout, great, paft, grade, dymeg]
+methods:
+  holdout:
+    paper_reference: true
+    sample_offset: 1000031
+    signature_chunk_size: 9
+    # The standalone reference builder used the structural evaluator defaults.
+    reference_runtime: {default_estimators: 40, residual_estimators: 30, utility_estimators: 60}
+evaluation:
+  # Keep the four generators' offsets independent of the additional control.
+  signature_order: [dymeg, great, paft, grade]

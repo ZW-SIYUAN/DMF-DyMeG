@@ -1,0 +1,19 @@
+name: sensor-example
+format: paper
+dataset: rme
+execution_seeds: [11]
+cases:
+  - case_id: Sensor
+    dataset_name: Sensor
+    task: regression
+    target: target
+    n_envs: 2
+    generation_samples_per_env: 64
+methods:
+  resample:
+    adapter: train_resample
+method_pool: [resample]
+evaluation:
+  seed: 11
+  missing_policy: preserve
+  practical: {k_fold: 2, b_perm: 199, rf_estimators: 12}

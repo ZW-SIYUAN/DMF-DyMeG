@@ -1,0 +1,39 @@
+name: paper-metric-validity
+extends: generators.yaml
+method_pool:
+  - oracle
+  - marginal_matching
+  - local_only_preserving
+  - pooled_average
+  - pooled_row_mixing
+  - wrong_parent_conditional
+  - env_label_rotation
+  - dense_shift_corruption
+  - great
+  - paft
+  - grade
+  - tabddpm
+  - tabsyn
+  - tabdiff
+methods:
+  oracle: &diagnostic {adapter: scm_regime}
+  pooled_average: *diagnostic
+  dense_shift_corruption: *diagnostic
+  wrong_parent_conditional: *diagnostic
+  marginal_matching: *diagnostic
+  local_only_preserving: *diagnostic
+  env_label_rotation: *diagnostic
+  pooled_row_mixing: *diagnostic
+evaluation:
+  # The procedural diagnostics used the original structural evaluator defaults.
+  # Published generators retain the smaller budget inherited from generators.yaml.
+  diagnostic_runtime: {default_estimators: 40, residual_estimators: 30, utility_estimators: 60}
+  diagnostic_order:
+    - oracle
+    - pooled_average
+    - dense_shift_corruption
+    - wrong_parent_conditional
+    - marginal_matching
+    - local_only_preserving
+    - env_label_rotation
+    - pooled_row_mixing

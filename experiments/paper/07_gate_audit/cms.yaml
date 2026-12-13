@@ -1,0 +1,13 @@
+name: paper-gate-localization
+format: paper
+audit:
+  kind: gate
+  sources:
+    cms:
+      protocol: ../02_generation_benchmark/cms.yaml
+      methods: [dymeg]
+  bootstrap_repeats: 5000
+  bootstrap_seed: 29110
+  random_repeats: 1000
+  random_seed: 29001001
+  representative_seed: 290001

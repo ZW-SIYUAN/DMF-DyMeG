@@ -1,0 +1,78 @@
+name: paper-controlled-runtime
+format: paper
+extends: ../02_generation_benchmark/cms.yaml
+case_defaults: null
+execution_seeds: [11, 22, 33]
+cases:
+  - regime: cms
+    case_id: pos_sc1_er_coefficient_nonroots_s11
+    seed: 11
+    graph_family: er
+    mechanism_family: nonlinear
+    shift_type: coefficient
+    shift_target_kind: non_roots
+    shift_count: 1
+    n_vars: 8
+    n_envs: 5
+    samples_per_env: 1000
+    generation_samples_per_env: 200
+  - regime: cms
+    case_id: pos_sc2_scalefree_nonlinear_roots_s22
+    seed: 22
+    graph_family: scale_free
+    mechanism_family: nonlinear
+    shift_type: nonlinear
+    shift_target_kind: roots
+    shift_count: 2
+    n_vars: 8
+    n_envs: 5
+    samples_per_env: 1000
+    generation_samples_per_env: 200
+  - regime: cms
+    case_id: pos_sc1_motif_noise_roots_s33
+    seed: 33
+    graph_family: motif
+    mechanism_family: nonlinear
+    shift_type: noise
+    shift_target_kind: roots
+    shift_count: 1
+    n_vars: 8
+    n_envs: 5
+    samples_per_env: 1000
+    generation_samples_per_env: 200
+  - {regime: rme, case_id: Electricity-timeblock, dataset_name: Electricity-timeblock, generation_samples_per_env: 200}
+  - {regime: rme, case_id: BankMarketing-season, dataset_name: BankMarketing-season, generation_samples_per_env: 250}
+  - {regime: rme, case_id: BikeSharing-season, dataset_name: BikeSharing-season, generation_samples_per_env: 250}
+  - {regime: srt, case_id: California, dataset_name: California, generation_samples_per_env: 1000}
+methods:
+  dymeg:
+    seed: null
+    offline: true
+    config:
+      llm:
+        max_length: 160
+        max_steps: 36
+        peft: &runtime_lora {r: 16, lora_alpha: 32, lora_dropout: 0.05, target_modules: [c_attn], bias: none}
+      generation: {max_prompt_length: 160, max_new_tokens: 10}
+  great:
+    seed_policy: null
+    config: &runtime_llm
+      batch_size: 2
+      fd_timeout: 120
+      train_args: {gradient_accumulation_steps: 2, max_grad_norm: 1.0}
+      peft: *runtime_lora
+      generation: {max_prompt_length: 160, max_new_tokens: 10, device: cuda}
+  paft:
+    seed_policy: null
+    config: *runtime_llm
+  grade:
+    seed_policy: null
+    config: *runtime_llm
+timing:
+  device: cuda
+  generated_rows: 1000
+  batches: [16, 32]
+  batch_order_by_seed:
+    '11': [16, 32]
+    '22': [32, 16]
+    '33': [16, 32]

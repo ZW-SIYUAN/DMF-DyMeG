@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmf-dymeg"
+version = "1.0.0"
+description = "Dynamic Mechanism Fidelity and mechanism-guided tabular generation"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Zhili Wang"}, {name = "Chen Zhao"}, {name = "Yi He"}]
+keywords = ["tabular data", "synthetic data", "distribution shift", "mechanism fidelity"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=2.1,<2.4",
+  "pandas>=2.2.3,<3",
+  "scipy>=1.14.1,<1.17",
+  "scikit-learn>=1.6.1,<1.8",
+  "threadpoolctl>=3.1,<4",
+  "networkx>=3.4,<3.6",
+  "PyYAML>=6.0.2,<7",
+]
+
+[project.urls]
+Repository = "https://github.com/ZW-SIYUAN/DMF-DyMeG"
+
+[project.optional-dependencies]
+llm = [
+  "torch>=2.4,<3",
+  "transformers==4.57.1",
+  "peft==0.9.0",
+  "accelerate==1.10.1",
+  "safetensors==0.6.2",
+]
+plots = ["matplotlib>=3.8,<4"]
+dev = ["build", "pytest", "ruff", "mypy"]
+
+[project.scripts]
+dmf-dymeg = "dmf_dymeg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dmf_dymeg*"]
+
+[tool.setuptools.package-data]
+"dmf_dymeg.data" = ["datasets.yaml"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+files = [
+  "src/dmf_dymeg/__init__.py",
+  "src/dmf_dymeg/dmf",
+  "src/dmf_dymeg/data/table.py",
+  "src/dmf_dymeg/dymeg/model.py",
+  "src/dmf_dymeg/dymeg/plan.py",
+  "src/dmf_dymeg/pipeline/alignment.py",
+  "src/dmf_dymeg/pipeline/provenance.py",
+  "src/dmf_dymeg/pipeline/report.py",
+]
+check_untyped_defs = true
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = true

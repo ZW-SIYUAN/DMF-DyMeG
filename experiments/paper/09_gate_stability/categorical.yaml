@@ -1,0 +1,11 @@
+name: paper-categorical-residuals
+format: paper
+audit:
+  kind: categorical_residual
+  sources:
+    rme:
+      protocol: ../02_generation_benchmark/rme.yaml
+      methods: [dymeg]
+  datasets: [BankMarketing-season, BikeSharing-season, Electricity-timeblock, SpeedDating-waveblock]
+  seed: 20260724
+  permutations: 20

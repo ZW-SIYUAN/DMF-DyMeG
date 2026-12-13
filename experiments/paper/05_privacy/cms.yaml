@@ -1,0 +1,5 @@
+name: paper-cms-copying
+extends: ../02_generation_benchmark/cms_table.yaml
+positive_cases_only: true
+method_pool: [dymeg, great, paft, grade, holdout, train]
+evaluation: {privacy: true}

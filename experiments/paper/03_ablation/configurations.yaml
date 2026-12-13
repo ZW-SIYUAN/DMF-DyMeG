@@ -1,0 +1,43 @@
+name: paper-context-and-routing-ablation
+format: paper
+extends: ../02_generation_benchmark/cms.yaml
+case_defaults: null
+positive_cases_only: true
+include_cases:
+  - ../02_generation_benchmark/cms.yaml
+  - ../02_generation_benchmark/rme.yaml
+method_pool: [dymeg, empty_context, all_shared, all_shifted, random_routing]
+methods:
+  empty_context:
+    adapter: dymeg
+    profile: dymeg
+    extends_method: dymeg
+    config: {use_contexts: false}
+  all_shared:
+    adapter: dymeg
+    profile: dymeg
+    extends_method: dymeg
+    config: {route_policy: all_shared}
+  all_shifted:
+    adapter: dymeg
+    profile: dymeg
+    extends_method: dymeg
+    config: {route_policy: all_shifted}
+  random_routing:
+    adapter: dymeg
+    profile: dymeg
+    extends_method: dymeg
+    config: {route_policy: random_density_matched}
+regime_profiles:
+  rme:
+    dymeg:
+      seed: null
+      seed_offset: 1009
+      config:
+        llm: {batch_size: 1, gradient_accumulation_steps: 4, max_length: 160}
+        generation: {batch_size: 16, max_prompt_length: 150, max_new_tokens: 8}
+evaluation:
+  equal_regime_adtm: true
+  positive_only: [O-BS, P-BS, O-PC, P-PC]
+  signature_order: [dymeg, empty_context, all_shared, all_shifted, random_routing]
+  practical: {b_perm: 99, q_fdr: 0.10, rf_estimators: 24, rf_max_depth: 7, rf_min_leaf: 8}

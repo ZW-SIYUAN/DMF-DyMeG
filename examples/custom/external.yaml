@@ -1,0 +1,11 @@
+name: sensor-comparison
+extends: dataset.yaml
+method_pool: [resample, noisy]
+methods:
+  noisy:
+    adapter: external
+    runtime: sensor
+    conditioning: per_env_separate
+    seed_offset: 1009
+    config: {noise: 0.02}
+    timeout: 60

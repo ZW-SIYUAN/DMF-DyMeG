@@ -1,0 +1,7 @@
+torch==2.10.0
+pydantic==2.13.4
+optuna==4.7.0
+loguru==0.7.3
+cloudpickle==3.1.1
+opacus==1.5.4
+tqdm==4.67.1

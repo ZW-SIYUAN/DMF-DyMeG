@@ -1,0 +1,111 @@
+datasets:
+- regime: CMS
+  dataset: Controlled Mechanism-Shift
+  provider: procedural
+  identifier: included SCM generator
+  version: NA
+  task: mixed
+  environment_definition: Five observed environments sharing one DAG with configured
+    sparse soft mechanism shifts
+  reference_environment: environment 0 unshifted base
+- regime: RME
+  dataset: Electricity-timeblock
+  provider: OpenML
+  identifier: electricity
+  version: '1'
+  task: classification
+  environment_definition: Five contiguous blocks after stable sorting by date and
+    period
+  reference_environment: earliest time block
+- regime: RME
+  dataset: BankMarketing-season
+  provider: OpenML
+  identifier: data_id 1461
+  version: '1'
+  task: classification
+  environment_definition: Contact month grouped as Jan-Mar Apr-Jun Jul-Sep Oct-Dec;
+    month excluded from generated payload
+  reference_environment: Jan-Mar
+- regime: RME
+  dataset: BikeSharing-season
+  provider: OpenML
+  identifier: Bike_Sharing_Demand
+  version: '2'
+  task: regression
+  environment_definition: Spring summer fall winter; season and month excluded from
+    generated payload
+  reference_environment: spring
+- regime: RME
+  dataset: SpeedDating-waveblock
+  provider: OpenML
+  identifier: SpeedDating
+  version: '1'
+  task: classification
+  environment_definition: Event waves grouped as 1-4 5-8 9-12 13-16 and 17+; wave
+    excluded from generated payload
+  reference_environment: waves 1-4
+- regime: RME
+  dataset: Covertype-wilderness
+  provider: OpenML
+  identifier: data_id 1596
+  version: '1'
+  task: classification
+  environment_definition: Environment is the active Wilderness_Area indicator; wilderness
+    indicators excluded and soil indicators collapsed to soil type
+  reference_environment: Wilderness_Area1
+- regime: SRT
+  dataset: Adult
+  provider: OpenML
+  identifier: data_id 179
+  version: '1'
+  task: classification
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: BankMarketing
+  provider: OpenML
+  identifier: data_id 1461
+  version: '1'
+  task: classification
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: California
+  provider: scikit-learn
+  identifier: fetch_california_housing
+  version: library version
+  task: regression
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: Credit-g
+  provider: OpenML
+  identifier: data_id 31
+  version: '1'
+  task: classification
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: Elevators
+  provider: OpenML
+  identifier: data_id 216
+  version: '1'
+  task: regression
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: Phoneme
+  provider: OpenML
+  identifier: data_id 1489
+  version: '1'
+  task: classification
+  environment_definition: single stationary table
+  reference_environment: NA
+- regime: SRT
+  dataset: Vehicle
+  provider: OpenML
+  identifier: data_id 54
+  version: '1'
+  task: classification
+  environment_definition: single stationary table
+  reference_environment: NA

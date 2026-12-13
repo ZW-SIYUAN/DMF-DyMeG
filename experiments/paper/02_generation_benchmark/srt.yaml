@@ -1,0 +1,32 @@
+name: paper-srt-generation
+format: paper
+extends: cms.yaml
+dataset: srt
+case_defaults: null
+method_pool: [dymeg, great, paft, grade]
+execution_seeds: [11, 22, 33]
+cases:
+  - {case_id: Adult, dataset_name: Adult}
+  - {case_id: BankMarketing, dataset_name: BankMarketing}
+  - {case_id: California, dataset_name: California}
+  - {case_id: Credit-g, dataset_name: Credit-g}
+  - {case_id: Elevators, dataset_name: Elevators}
+  - {case_id: Phoneme, dataset_name: Phoneme}
+  - {case_id: Vehicle, dataset_name: Vehicle}
+methods:
+  dymeg:
+    seed: null
+    seed_offset: 1009
+  great:
+    seed_policy: null
+    seed_offset: 1009
+  paft:
+    seed_policy: null
+    seed_offset: 1009
+    config: {fd_timeout: 120}
+  grade:
+    seed_policy: null
+    seed_offset: 1009
+    config:
+      fd_timeout: 120
+      generation: {batch_size: 4, max_prompt_length: 128, max_new_tokens: 8}

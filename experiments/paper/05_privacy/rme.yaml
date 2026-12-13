@@ -1,0 +1,4 @@
+name: paper-rme-copying
+extends: ../02_generation_benchmark/rme_table.yaml
+method_pool: [dymeg, great, paft, grade, holdout, train]
+evaluation: {privacy: true}

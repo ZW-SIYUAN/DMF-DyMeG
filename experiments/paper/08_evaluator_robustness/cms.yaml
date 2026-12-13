@@ -1,0 +1,14 @@
+name: paper-cms-evaluator-robustness
+extends: settings.yaml
+audit:
+  sources:
+    table1:
+      protocol: ../01_metric_validation/table1.yaml
+    cms:
+      protocol: ../02_generation_benchmark/cms.yaml
+      methods: [dymeg]
+  pools:
+    all_14: [oracle, marginal_matching, local_only_preserving, pooled_average, pooled_row_mixing, wrong_parent_conditional, env_label_rotation, dense_shift_corruption, great, paft, grade, tabddpm, tabsyn, tabdiff]
+    diagnostic_8: [oracle, marginal_matching, local_only_preserving, pooled_average, pooled_row_mixing, wrong_parent_conditional, env_label_rotation, dense_shift_corruption]
+    published_6: [great, paft, grade, tabddpm, tabsyn, tabdiff]
+    rq2_4: [great, paft, grade, dymeg]
